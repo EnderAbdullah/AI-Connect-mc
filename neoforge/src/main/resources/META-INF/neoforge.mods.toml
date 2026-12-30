@@ -1,0 +1,22 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="aiconnect"
+version="1.0.1"
+displayName="AI-Connect-MC"
+authors="Ender_abdullah"
+description="A Minecraft assistant powered by OpenRouter."
+
+[[dependencies.aiconnect]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+side="CLIENT"
+
+[[dependencies.aiconnect]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+side="CLIENT"
