@@ -38,7 +38,7 @@ public final class AiChatScreen extends Screen {
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        renderBackground(graphics);
+        graphics.fill(0, 0, width, height, 0xC0101010);
         super.render(graphics, mouseX, mouseY, partialTick);
         graphics.drawCenteredString(font, title, width / 2, height / 2 - 48, 0xFFFFFF);
         graphics.drawCenteredString(font, Component.literal("OpenRouter assistant"), width / 2,
