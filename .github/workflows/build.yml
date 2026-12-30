@@ -1,0 +1,45 @@
+name: Build AI-Connect-MC
+
+on:
+  push:
+    branches: [main, phase-1-chat-core]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.loader }} (Minecraft ${{ matrix.minecraft }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - loader: fabric
+            minecraft: "1.20.1"
+            java: "17"
+          - loader: neoforge
+            minecraft: "1.21.1"
+            java: "21"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+      - name: Install Gradle
+        run: |
+          curl --fail --silent --show-error --location https://services.gradle.org/distributions/gradle-8.14-bin.zip --output "$RUNNER_TEMP/gradle.zip"
+          unzip -q "$RUNNER_TEMP/gradle.zip" -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/gradle-8.14/bin" >> "$GITHUB_PATH"
+      - name: Build
+        working-directory: ${{ matrix.loader }}
+        run: gradle --no-daemon clean build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AI-Connect-MC-${{ matrix.loader }}-MC-${{ matrix.minecraft }}
+          path: ${{ matrix.loader }}/build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 14
